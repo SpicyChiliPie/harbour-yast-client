@@ -700,6 +700,10 @@ Column {
                     return Theme.itemSizeMedium
                 case 'messageContact':
                     return Theme.itemSizeMedium
+                case "messageRichMessage":
+                    // Only an estimate; the actual height is taken from the loaded component
+                    var blocks = content.message && content.message.blocks ? content.message.blocks.length : 1
+                    return Math.max(1, Math.min(8, blocks)) * Theme.itemSizeSmall
                 }
             }
 

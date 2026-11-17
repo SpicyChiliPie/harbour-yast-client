@@ -232,9 +232,11 @@ Loader {
                     icon.source: "image://theme/icon-m-clipboard"
                     visible: canCopy
                     onClicked:
-                        Clipboard.text = utilities.getMessageText(
-                                            messageData.isAlbum ? utilities.getMainAlbumMessage(messageData.messageAlbumMessages, false) : message,
-                                            Utilities.MessageTextDefault, true, false)
+                        Clipboard.text = message.content['@type'] === 'messageRichMessage'
+                                            ? utilities.getRichMessageText(message.content)
+                                            : utilities.getMessageText(
+                                                  messageData.isAlbum ? utilities.getMainAlbumMessage(messageData.messageAlbumMessages, false) : message,
+                                                  Utilities.MessageTextDefault, true, false)
                 }
                 IconRowMenuItem {
                     visible: !!messageProperties.can_be_pinned // FIXME: should we use enabled or visible here? for spatial memory

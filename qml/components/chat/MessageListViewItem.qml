@@ -20,6 +20,8 @@ MessageListViewItemBase {
 
     readonly property color textColor: isOutgoing ? Theme.highlightColor : Theme.primaryColor
     readonly property int textAlign: isOutgoing ? Text.AlignRight : Text.AlignLeft
+    readonly property bool isRichMessage: !!myMessage.content && myMessage.content['@type'] === 'messageRichMessage'
+    readonly property string richMessagePlainText: isRichMessage ? utilities.getRichMessageText(myMessage.content) : ''
     readonly property bool isUnread: messagesView.readable && !isOutgoing && !isSponsored && messagesModel.lastReadInboxMessageId && messageId > messagesModel.lastReadInboxMessageId
 
     property bool hasContentComponent
@@ -41,10 +43,12 @@ MessageListViewItemBase {
 
     messageSenderInfo.messageSender: isOwnMessage ? undefined : myMessage.sender_id
 
-    contextMenuLoader.canCopy: isAlbum // for document albums, there is no text in messageText
-                               ? !!utilities.getMainAlbumMessage(messageAlbumMessages, false).caption
-                               : messageText.height > 0
-    contextMenuLoader.canTranslate: !!messageText.text
+    contextMenuLoader.canCopy: isRichMessage // rich messages have their own text extraction
+                               ? richMessagePlainText.length > 0
+                               : isAlbum // for document albums, there is no text in messageText
+                                 ? !!utilities.getMainAlbumMessage(messageAlbumMessages, false).caption
+                                 : messageText.height > 0
+    contextMenuLoader.canTranslate: isRichMessage ? richMessagePlainText.length > 0 : !!messageText.text
     contextMenuLoader.onHandleExtraContextMenuItems: {
         if (!extraContentLoader.item || !extraContentLoader.item.extraContextMenuItems) return
         for (var i=0; i < extraContentLoader.item.extraContextMenuItems.length; i++) {
