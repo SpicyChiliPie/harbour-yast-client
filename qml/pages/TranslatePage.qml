@@ -17,7 +17,13 @@ Page {
 
     readonly property var supportedLanguages: ["af", "sq", "am", "ar", "hy", "az", "eu", "be", "bn", "bs", "bg", "ca", "ceb", "zh-CN", "zh", "zh-Hans", "zh-TW", "zh-Hant", "co", "hr", "cs", "da", "nl", "en", "eo", "et", "fi", "fr", "fy", "gl", "ka", "de", "el", "gu", "ht", "ha", "haw", "he", "iw", "hi", "hmn", "hu", "is", "ig", "id", "in", "ga", "it", "ja", "jv", "kn", "kk", "km", "rw", "ko", "ku", "ky", "lo", "la", "lv", "lt", "lb", "mk", "mg", "ms", "ml", "mt", "mi", "mr", "mn", "my", "ne", "no", "ny", "or", "ps", "fa", "pl", "pt", "pt-BR", "pa", "ro", "ru", "sm", "gd", "sr", "st", "sn", "sd", "si", "sk", "sl", "so", "es", "su", "sw", "sv", "tl", "tg", "ta", "tt", "te", "th", "tr", "tk", "uk", "ur", "ug", "uz", "vi", "cy", "xh", "yi", "ji", "yo", "zu"]
 
-    property var sourceText: appSettings.formattedTranslate ? ({text: utilities.getMessageText(message)}) : null
+    readonly property bool isRichMessage: !!message && !!message.content && message.content['@type'] === 'messageRichMessage'
+
+    property var sourceText: (appSettings.formattedTranslate || isRichMessage)
+                             ? ({text: isRichMessage
+                                       ? utilities.getRichMessageText(message.content)
+                                       : utilities.getMessageText(message)})
+                             : null
     property bool translating
     property string translated
     property string plainTranslated

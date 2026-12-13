@@ -1,6 +1,6 @@
 [submodule "yaqtlib"]
 	path = yaqtlib
-	url = https://github.com/yast-client/yaqtlib
+	url = git@github.com:SpicyChiliPie/yaqtlib.git
 [submodule "lottieqt"]
 	path = lottieqt
 	url = https://github.com/yast-client/lottieqt
