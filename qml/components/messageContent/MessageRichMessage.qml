@@ -20,9 +20,10 @@ MessageContentBase {
                                       ? richMessageContent
                                       : (fullRichMessage || richMessageContent)
 
-    Component.onCompleted: fetchFullMessage()
-
-    onRichMessageContentChanged: fetchFullMessage()
+    onRichMessageContentChanged: {
+        fullRichMessage = undefined
+        fetchFullMessage()
+    }
 
     function fullMessageExtra() {
         if (!rawMessage) return ''

@@ -17,18 +17,18 @@ RichBlockBase {
     property int horizontalAlignment: textHorizontalAlignment
 
     width: parent ? parent.width : 0
-    height: text.height
+    height: label.height
 
-    readonly property bool hasText: text.text.length > 0
+    readonly property bool hasText: label.text.length > 0
 
     Text {
-        id: text
+        id: label
         width: parent.width
 
         TDLibRichText {
             id: richText
             richText: root.richTextData
-            emojiSize: text.font.pixelSize
+            emojiSize: label.font.pixelSize
             linkColor: Theme.highlightColor
             spoilerColor: Theme.highlightBackgroundColor
         }
@@ -43,7 +43,7 @@ RichBlockBase {
         textFormat: richText.textFormat
         linkColor: Theme.highlightColor
         horizontalAlignment: root.horizontalAlignment
-        height: text.length > 0 ? implicitHeight : 0
+        height: label.text.length > 0 ? implicitHeight : 0
         onLinkActivated: if (!richText.openTextUrl(link)) messagesView.handleLink(link)
     }
 }

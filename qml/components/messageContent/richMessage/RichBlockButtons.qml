@@ -25,7 +25,7 @@ RichBlockBase {
             break
         case 'inlineKeyboardButtonTypeCallbackGame':
             tdLibWrapper.getCallbackQueryAnswer(message.chat_id, message.id, {
-                                                    'game_short_name': message.content && message.content.game ? message.content.game.short_name : '',
+                                                    'game_short_name': '', // rich messages have no game content
                                                     '@type': 'callbackQueryPayloadGame'
                                                 })
             break
@@ -56,7 +56,7 @@ RichBlockBase {
         }
     }
 
-    Row {
+    Flow {
         id: buttonsRow
         width: parent.width
         spacing: Theme.paddingSmall
@@ -67,7 +67,7 @@ RichBlockBase {
             delegate: Rectangle {
                 id: buttonRectangle
 
-                readonly property int buttonCount: Math.max(1, root.buttons.length)
+                readonly property int buttonCount: Math.max(1, Math.min(3, root.buttons.length))
                 readonly property bool isPrimary: modelData.style && modelData.style['@type'] === 'buttonStylePrimary'
 
                 width: (buttonsRow.width - buttonsRow.spacing * (buttonCount - 1)) / buttonCount

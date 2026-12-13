@@ -232,7 +232,7 @@ Loader {
                     icon.source: "image://theme/icon-m-clipboard"
                     visible: canCopy
                     onClicked:
-                        Clipboard.text = message.content['@type'] === 'messageRichMessage'
+                        Clipboard.text = message.content && message.content['@type'] === 'messageRichMessage'
                                             ? utilities.getRichMessageText(message.content)
                                             : utilities.getMessageText(
                                                   messageData.isAlbum ? utilities.getMainAlbumMessage(messageData.messageAlbumMessages, false) : message,

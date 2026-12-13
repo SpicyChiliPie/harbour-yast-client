@@ -71,6 +71,7 @@ RichBlockBase {
         }
 
         Grid {
+            id: grid
             width: parent.width
             height: root.isSlideshow ? 0 : childrenRect.height
             visible: !root.isSlideshow

@@ -11,6 +11,7 @@ RichBlockBase {
     property var block
 
     readonly property var locationData: block ? block.location : null
+    onLocationDataChanged: mapItem.updatePicture()
     readonly property var caption: block ? block.caption : null
 
     width: parent ? parent.width : 0
@@ -29,7 +30,6 @@ RichBlockBase {
             property string fileExtra
 
             onWidthChanged: updatePicture()
-            onLocationDataChanged: updatePicture()
 
             function updatePicture() {
                 if (!root.locationData) return

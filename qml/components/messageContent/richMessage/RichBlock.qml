@@ -196,7 +196,8 @@ RichBlockBase {
 
     Component {
         id: quoteComponent
-        RichBlockQuote {
+        RichBlockLazy {
+            source: 'RichBlockQuote.qml'
             width: parent.width
             block: blockItem.block
             messageListItem: blockItem.messageListItem
@@ -206,7 +207,8 @@ RichBlockBase {
 
     Component {
         id: listComponent
-        RichBlockList {
+        RichBlockLazy {
+            source: 'RichBlockList.qml'
             width: parent.width
             block: blockItem.block
             messageListItem: blockItem.messageListItem
@@ -216,7 +218,8 @@ RichBlockBase {
 
     Component {
         id: detailsComponent
-        RichBlockDetails {
+        RichBlockLazy {
+            source: 'RichBlockDetails.qml'
             width: parent.width
             block: blockItem.block
             messageListItem: blockItem.messageListItem

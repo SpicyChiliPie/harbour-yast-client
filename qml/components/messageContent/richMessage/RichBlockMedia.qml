@@ -3,6 +3,7 @@
 
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import QtMultimedia 5.6
 import '../../tdlib'
 import '../../../js/functions.js' as Functions
 
@@ -138,7 +139,7 @@ RichBlockBase {
                 messageContent: ({ '@type': 'messageAnimation', 'animation': root.block.animation })
                 autoLoad: false
                 muted: true
-                loop: true
+                onStopped: if (status === MediaPlayer.EndOfMedia) play()
             }
 
             MouseArea {
